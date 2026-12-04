@@ -15,6 +15,10 @@ The badge is a passive indicator: fixed to the titlebar row, vertically centred 
 window's caption buttons, click-through, and identical on every page (conversation,
 Plugins, Settings). Nothing pops up and nothing polls.
 
+Colours follow the DSH theme: the dark palette keeps the bright yellow/green, and the light
+palette switches to darker amber/green so the label stays readable on a light background.
+The theme is followed live — switching Light/Dark in Settings repaints the badge immediately.
+
 ## The schedule
 
 Straight from [Models & Pricing](https://api-docs.deepseek.com/quick_start/pricing):

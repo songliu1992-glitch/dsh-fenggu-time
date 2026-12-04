@@ -1,6 +1,6 @@
 {
   "name": "dsh-fenggu-time",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Titlebar badge for DeepSeek Harness showing the current DeepSeek API pricing period: peak hours in yellow, off-peak hours in green (off-peak rates are half of the peak rates).",
   "keywords": [
     "dsh",

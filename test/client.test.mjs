@@ -97,10 +97,49 @@ for (const [label, instant, expected] of cases) {
 console.log(`\n${cases.length - failed}/${cases.length} passed`)
 assert.equal(failed, 0)
 
-// ---- colours -------------------------------------------------------------
-assert.equal(classify(bj(2026, 11, 10, 10, 0)).color, '#ffd60a', 'peak must be bright yellow')
-assert.equal(classify(bj(2026, 11, 10, 22, 0)).color, '#55ff55', 'idle must be light green')
-console.log('colours ok: peak #ffd60a / idle #55ff55')
+// ---- colours: one palette per theme ------------------------------------
+const { colorFor, currentScheme, luminanceOf, PALETTES } = mod
+assert.equal(typeof colorFor, 'function', 'colorFor export missing')
+assert.equal(typeof currentScheme, 'function', 'currentScheme export missing')
+assert.equal(typeof luminanceOf, 'function', 'luminanceOf export missing')
+
+assert.equal(colorFor(true, 'dark'), '#ffd60a', 'dark peak must stay bright yellow')
+assert.equal(colorFor(false, 'dark'), '#55ff55', 'dark idle must stay light green')
+assert.equal(colorFor(true, 'light'), '#b45309', 'light peak must use the darker amber')
+assert.equal(colorFor(false, 'light'), '#15803d', 'light idle must use the darker green')
+assert.equal(colorFor(true, 'nonsense'), '#ffd60a', 'unknown scheme falls back to dark')
+
+// Light-theme colours must be darker (lower luminance) or they vanish on white.
+for (const key of ['peak', 'idle']) {
+  const light = luminanceOf(PALETTES.light[key])
+  const dark = luminanceOf(PALETTES.dark[key])
+  assert.ok(light !== null && dark !== null, 'palette values must parse')
+  assert.ok(light < dark, `${key}: light variant (${light.toFixed(2)}) must be darker than dark variant (${dark.toFixed(2)})`)
+}
+
+const near = (actual, expected) => Math.abs(actual - expected) < 1e-9
+assert.ok(near(luminanceOf('#fff'), 1), 'white must be 1')
+assert.ok(near(luminanceOf('#000000'), 0), 'black must be 0')
+assert.ok(near(luminanceOf('rgb(255, 255, 255)'), 1), 'rgb() white must be 1')
+assert.equal(luminanceOf('not-a-colour'), null)
+
+// Theme detection follows the marker DSH writes on <body>, then color-scheme.
+const stubDocument = (darkMarker, colorScheme) => {
+  globalThis.document = {
+    addEventListener() {},
+    removeEventListener() {},
+    body: { hasAttribute: (name) => darkMarker && name === 'data-ds-dark-theme' },
+    documentElement: { getAttribute: () => null, style: {} },
+  }
+  globalThis.getComputedStyle = () => ({ colorScheme })
+}
+stubDocument(true, 'dark')
+assert.equal(currentScheme(), 'dark', 'dark marker wins')
+stubDocument(false, 'light')
+assert.equal(currentScheme(), 'light', 'no marker + color-scheme light means light')
+stubDocument(false, '')
+assert.equal(currentScheme(), 'dark', 'unknown signals fall back to dark')
+console.log('colours ok: dark #ffd60a/#55ff55, light #b45309/#15803d')
 
 // ---- alarm scheduling ----------------------------------------------------
 const scheduleCases = [
