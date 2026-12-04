@@ -105,8 +105,8 @@ assert.equal(typeof luminanceOf, 'function', 'luminanceOf export missing')
 
 assert.equal(colorFor(true, 'dark'), '#ffd60a', 'dark peak must stay bright yellow')
 assert.equal(colorFor(false, 'dark'), '#55ff55', 'dark idle must stay light green')
-assert.equal(colorFor(true, 'light'), '#b45309', 'light peak must use the darker amber')
-assert.equal(colorFor(false, 'light'), '#15803d', 'light idle must use the darker green')
+assert.equal(colorFor(true, 'light'), '#92400e', 'light peak must use the darker amber')
+assert.equal(colorFor(false, 'light'), '#166534', 'light idle must use the darker green')
 assert.equal(colorFor(true, 'nonsense'), '#ffd60a', 'unknown scheme falls back to dark')
 
 // Light-theme colours must be darker (lower luminance) or they vanish on white.
@@ -139,7 +139,7 @@ stubDocument(false, 'light')
 assert.equal(currentScheme(), 'light', 'no marker + color-scheme light means light')
 stubDocument(false, '')
 assert.equal(currentScheme(), 'dark', 'unknown signals fall back to dark')
-console.log('colours ok: dark #ffd60a/#55ff55, light #b45309/#15803d')
+console.log('colours ok: dark #ffd60a/#55ff55, light #92400e/#166534')
 
 // ---- alarm scheduling ----------------------------------------------------
 const scheduleCases = [
