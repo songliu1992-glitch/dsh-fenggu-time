@@ -98,9 +98,9 @@ console.log(`\n${cases.length - failed}/${cases.length} passed`)
 assert.equal(failed, 0)
 
 // ---- colours: one palette per theme ------------------------------------
-const { colorFor, weightFor, currentScheme, luminanceOf, PALETTES } = mod
+const { colorFor, sizeFor, currentScheme, luminanceOf, PALETTES } = mod
 assert.equal(typeof colorFor, 'function', 'colorFor export missing')
-assert.equal(typeof weightFor, 'function', 'weightFor export missing')
+assert.equal(typeof sizeFor, 'function', 'sizeFor export missing')
 assert.equal(typeof currentScheme, 'function', 'currentScheme export missing')
 assert.equal(typeof luminanceOf, 'function', 'luminanceOf export missing')
 
@@ -124,11 +124,11 @@ assert.ok(near(luminanceOf('#000000'), 0), 'black must be 0')
 assert.ok(near(luminanceOf('rgb(255, 255, 255)'), 1), 'rgb() white must be 1')
 assert.equal(luminanceOf('not-a-colour'), null)
 
-// The light scheme carries one extra step of label weight; dark stays as it was.
-assert.equal(weightFor('light'), '600', 'light label must be semibold')
-assert.equal(weightFor('dark'), '400', 'dark label weight must not change')
-assert.equal(weightFor('nonsense'), '400', 'unknown scheme falls back to the dark weight')
-assert.ok(Number(weightFor('light')) > Number(weightFor('dark')), 'light must outweigh dark')
+// The light scheme carries one extra pixel of label size; the weight stays 400.
+assert.equal(sizeFor('light'), '13px', 'light label must be 13px')
+assert.equal(sizeFor('dark'), '12px', 'dark label size must not change')
+assert.equal(sizeFor('nonsense'), '12px', 'unknown scheme falls back to the dark size')
+assert.ok(parseFloat(sizeFor('light')) > parseFloat(sizeFor('dark')), 'light must be larger')
 
 // Theme detection follows the marker DSH writes on <body>, then color-scheme.
 const stubDocument = (darkMarker, colorScheme) => {
