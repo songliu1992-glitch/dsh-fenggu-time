@@ -34,10 +34,12 @@ submission/      市场投稿用 YAML + PR 正文
 7. **安装说明必须带 `@latest`。** 中英 README 的安装/升级段都写 `dsh-fenggu-time@latest`：
    DSH 把已安装版本钉在锁文件里，裸包名还可能被 pnpm 的 `minimumReleaseAge` 静默降级到旧版
    （不报错）。升级路径固定为「卸载 → 带 @latest 重装 → 重启」，不要写成原地升级。
-8. **颜色必须按主题取，不许硬编码。** 一律走 `PALETTES[scheme]` + `colorFor()`。主题信号来自
+8. **颜色和字重都必须按主题取，不许硬编码。** 颜色一律走 `PALETTES[scheme]` + `colorFor()`，
+   字重走 `LABEL_WEIGHTS[scheme]` + `weightFor()`。主题信号来自
    DSH 的 ThemePresenter：`<body data-ds-dark-theme>`（有=深色）与 `<html style="color-scheme">`，
    启动和切换时都要能读对；改颜色时同时改深/浅两套，并更新 `test/client.test.mjs` 的亮度断言
-   （浅色调必须比深色调暗，否则在白底上会看不清）。
+   （浅色调必须比深色调暗，否则在白底上会看不清）。浅色字重比深色高一档（`600` vs `400`）：
+   12px 中文在亮底上偏细，用户要求浅色下加粗。
 9. **发版前必跑**：`npm test` + `npm pack --dry-run` 看清单（不能把 test/、截图塞进 tarball）。
 
 ## 命令
